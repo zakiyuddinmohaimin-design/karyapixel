@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karya Pixel</title>
+<style>
+:root{--bg:#FADADD;--card:#fff;--ink:#1c1b19;--mut:#6b6860;--line:#e4e1d9;--acc:#D8A7B1;--wa:#128c4a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#FADADD;--card:#1e1e1c;--ink:#f1efe9;--mut:#a09d94;--line:#33322e;--wa:#25b866;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#FADADD;--card:#1e1e1c;--ink:#f1efe9;--mut:#a09d94;--line:#33322e;--wa:#25b866;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:112px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.demo{background:var(--ink);color:var(--bg);font-size:13px;padding:8px 0}
+.demo .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo select{font:inherit;padding:4px 8px;border-radius:6px;border:0}
+.hdr{position:relative;margin:12px auto 0;max-width:956px;border-radius:28px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center;border:1px solid var(--line)}
+.hdr .cv{position:relative;width:100%;aspect-ratio:1500/500;background:#fff center/contain no-repeat;mask-image:none;-webkit-mask-image:none}
+.hdr .gl{display:none}
+.hdr::after{display:none}
+.hdr .in2{position:relative;padding:275px 20px 28px;text-align:center}
+.logo{display:none!important}
+.hdr h1{margin:0;font-size:clamp(22px,5vw,30px);letter-spacing:-.02em}
+.hdr p{margin:4px auto 10px;color:var(--mut);font-size:14px;max-width:520px}
+.about{border:0;color:#fff;padding:8px 20px;border-radius:99px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 40%,transparent)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 0 10px;text-align:left}
+.sec h2{margin:0;font-size:20px;text-align:left}
+.sec button{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:4px}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.cats.all{flex-wrap:wrap;overflow:visible}
+.cat{flex:none;width:72px;background:none;border:0;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
+.cat .ci{width:64px;height:64px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 9%,var(--card));color:var(--c,var(--ink));transition:.2s}
+.cat .ci svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat span{font-size:12px;display:block;line-height:1.25}
+.cat.on .ci{background:var(--g);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 45%,transparent)}.cat.on span{font-weight:700;color:var(--c)}
+.srch{display:flex;gap:10px;align-items:center;margin-top:16px}
+.srch input{flex:1;margin:0;padding:12px 18px;border-radius:99px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.srch button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#f58a00,#ffb84d);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(245,138,0,.45)}
+.srch svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.pill{display:inline-block;margin:0 0 8px;padding:7px 20px;border-radius:99px;background:var(--acc);color:#fff;font-size:16px;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+#wa{background:linear-gradient(120deg,var(--acc),var(--acc2))}
+.subs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.sp{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.sp.on{background:var(--g,linear-gradient(120deg,var(--acc),var(--acc2)));color:#fff;border-color:transparent;font-weight:600}
+.save.eb{background:linear-gradient(120deg,#f58a00,#ffb84d)}
+.card[hidden],.empty[hidden]{display:none!important}
+#grid{min-height:70vh;align-content:start}
+#grid .empty{grid-column:1/-1}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid.fx .card{animation:fi .28s ease both}
+button,.cat{-webkit-tap-highlight-color:transparent}
+.cat:focus{outline:none}.cat:focus-visible .ci{outline:2px solid var(--acc);outline-offset:2px}
+.cats{scroll-behavior:smooth}
+.grid .card{box-shadow:0 2px 8px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.06)}
+.card .btns button,.sheet #pa,.sheet #pb{border-radius:99px}
+.btns{display:flex;gap:6px;margin-top:8px}.btns button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
+@media(max-width:640px){.btns{flex-direction:column}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:10px 0 20px}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h3{font-size:14px}.card .s{font-size:12px}.card .b{padding:10px}.card .row{flex-direction:column;align-items:stretch}.card .row button{width:100%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cover{aspect-ratio:4/5;display:grid;place-items:center;font-size:54px;cursor:pointer}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:16px;cursor:pointer}
+.card .s{color:var(--mut);font-size:14px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.price{font-weight:700;display:flex;flex-direction:column;line-height:1.2}
+button.pri{background:linear-gradient(120deg,var(--acc),var(--acc2));color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:620px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sheet .in{padding:16px 18px}
+.close{float:right;font-size:22px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer;padding:6px}
+.gal{position:relative}
+.slide{aspect-ratio:4/5;display:grid;place-items:center;font-size:72px;color:#fff;text-align:center}
+.slide small{display:block;font-size:13px;opacity:.85}
+.nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);color:#fff;border:0;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px}
+.nav.l{left:8px}.nav.r{right:8px}
+.dots{text-align:center;padding:8px;color:var(--mut);font-size:13px}
+.long{white-space:pre-line;color:var(--ink)}.di{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin:10px 0}.one .nav{display:none}.cover{position:relative}.save{position:absolute;top:10px;left:10px;background:linear-gradient(120deg,#f0301f,#ff7a5c);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:.02em}.was{color:var(--mut);font-weight:400;font-size:12px;text-decoration:line-through}
+.bar{position:fixed;left:32px;right:32px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:400px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:99px;box-shadow:0 8px 26px rgba(0,0,0,.25);padding:10px 12px 10px 22px;z-index:10}.bar button.pri{border-radius:99px;padding:10px 18px}.bar .wrap{padding:0}.bar button.pri{border-radius:16px;padding:10px 16px}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0}
+.qr{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:8px 0}
+.qr svg{width:120px;height:120px;flex:none;background:#fff;border-radius:6px}
+.qr p{margin:0;font-size:13px;color:var(--mut)}
+input{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 10px}
+.wa{display:block;text-align:center;background:var(--wa);color:#fff;text-decoration:none;border-radius:12px;padding:13px;font-weight:700;margin-top:6px}
+.wa.off{opacity:.45;pointer-events:none}
+.empty{color:var(--mut);text-align:center;padding:24px 0}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:16px}
+.fab{position:fixed;right:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:15;transition:transform .15s}.fab:hover{transform:scale(1.08)}.fab svg{width:32px;height:32px;fill:#fff}
+
+#grid{display:grid;grid-template-columns:minmax(0,680px);justify-content:center;min-height:0;gap:18px}
+#grid .card{width:100%;margin:0 auto;border-radius:20px}
+#grid .cover{aspect-ratio:auto;background:var(--bg)!important;display:block}
+#grid .cover img{display:block;width:100%;height:auto;object-fit:contain}
+#grid .b{padding:20px;text-align:center}#grid h3{font-size:clamp(24px,4vw,32px)}
+#grid .row{justify-content:center}#grid .price{align-items:center;font-size:24px}#grid .price .save{align-self:center!important}
+#grid .btns{max-width:440px;width:100%;margin:12px auto 0;flex-direction:row}
+.detail-box{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;background:var(--card)}
+.detail-box h2{margin:0 0 12px;font-size:20px}.detail-box .long{margin:0;line-height:1.7}
+#comment-text{width:100%;min-height:120px;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink)}
+.comment-entry{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.comment-entry p{white-space:pre-wrap;margin:6px 0 0}.comment-entry small,.comment-note{color:var(--mut);font-size:13px}.comment-note{margin:8px 0}#comment-status{font-size:13px;color:var(--mut)}
+@media(max-width:640px){#grid .b{padding:14px}.detail-box{padding:14px}}
+
+.bar{bottom:calc(98px + env(safe-area-inset-bottom,0px));left:16px;right:86px;max-width:400px;margin-left:auto;margin-right:0}.bar button.pri{padding:10px 12px}body{padding-bottom:190px}
+@media(max-width:380px){.bar{left:8px;right:82px;padding:8px 9px}.bar button.pri{padding:8px 9px}}
+
+#grid .cover.product-gallery{aspect-ratio:4/5;display:grid;place-items:center;background:#fff!important;touch-action:pan-y}
+#grid .cover.product-gallery img{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain}
+.gallery-controls{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--card);color:var(--mut);font-weight:600}
+.gallery-controls button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:28px;cursor:pointer}
+.gal .slide{background-color:var(--card)!important;aspect-ratio:4/5}
+#detailed-description{max-width:680px;margin:10px auto 24px;line-height:1.7;overflow-wrap:anywhere}#detailed-description[hidden]{display:none!important}#detailed-description h2{margin:24px 0 10px;font-size:22px}#detailed-description h3{margin:20px 0 8px;font-size:18px}#detailed-description p{margin:0 0 12px}#detailed-description ul{padding-left:24px}#detailed-description a{color:#9b4160}
+
+#detailed-description .detail-banner{width:100%;aspect-ratio:3/1;background:#fff center/contain no-repeat;border:1px dashed var(--line);border-radius:16px;margin:0 0 20px;overflow:hidden}
+#detailed-description .article-paragraph{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;align-items:start}#detailed-description .paragraph-icon{text-align:center;line-height:1.7}
+</style></head>
+<body>
+<header class="hdr"><div class="cv" id="banner" role="img" aria-label="HanaKids educational games promotional banner"></div></header>
+<main class="wrap"><div class="sec"><h2>Kategori</h2><button id="seeall">See All</button></div><div class="cats" id="cats"></div>
+<div class="sec"><h2 id="ptitle">Item</h2><button id="clr" hidden>Clear</button></div>
+<div class="subs" id="subs" hidden></div><div class="grid" id="grid"></div>
+<section id="detailed-description" class="detail-box" hidden aria-label="Penjelasan Terperinci">
+<div class="detail-banner" id="detail-banner" aria-label="Penjelasan Terperinci banner"></div>
+👉<span><a href="https://arcade.waszaedukids.com/">Terokai Wasza Arcade di Sini</a></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎮</span><span>Anak suka bermain game? Kadang-kadang, baru pegang telefon atau tablet, terus leka bermain!</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💡</span><span>Tapi bagaimana kalau masa bermain itu juga boleh digunakan untuk mengajak anak berfikir, menyelesaikan masalah, mengenal warna, meneroka dunia baharu dan belajar sesuatu tanpa rasa seperti sedang membuat latihan?</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌟</span><span>Inilah idea di sebalik <strong>Wasza Arcade</strong>, sebuah platform game pendidikan kanak-kanak yang dibangunkan oleh Wasza Edukids, khusus untuk anak-anak berumur 3 hingga 7 tahun.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Bukan sekadar game menjawab soalan. Di sini, anak-anak boleh membantu watak comel menyelesaikan misi, mengawal robot, menyusun puzzle, mengharungi pengembaraan dan mencuba pelbagai cabaran menarik.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌐</span><span>Semuanya dalam satu platform permainan interaktif yang boleh diakses melalui pelayar web!</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">👉</span><span><a href="https://arcade.waszaedukids.com/">Terokai Wasza Arcade di Sini</a></span></p>
+<h2>Apa Itu Wasza Arcade?</h2>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span>Wasza Arcade ialah platform permainan pendidikan digital berasaskan HTML5 yang menggabungkan hiburan, pembelajaran awal, kreativiti dan aktiviti penyelesaian masalah.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎯</span><span>Platform ini dibangunkan dengan satu konsep utama:</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">📚</span><span><strong>Bermain adalah cara kita belajar.</strong></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💭</span><span>Kami percaya kanak-kanak tidak semestinya perlu menjawab soalan berulang kali untuk mempelajari sesuatu.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Ada masanya, mereka belajar apabila mencuba menyelesaikan puzzle.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔄</span><span>Ada masanya, mereka belajar apabila tersalah langkah dan cuba sekali lagi.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🏆</span><span>Dan ada masanya, mereka belajar apabila berjaya membantu watak kegemaran menyelesaikan satu misi.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎮</span><span>Sebab itulah Wasza Arcade dibangunkan dengan pelbagai mekanik permainan yang memberi peluang kepada anak-anak untuk belajar melalui pengalaman bermain.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">📋</span><span>Antara aktiviti yang ditawarkan termasuk:</span></p>
+<ul>
+<li>Permainan pengembaraan dan misi.</li>
+<li>Puzzle menyusun warna dan objek.</li>
+<li>Cabaran logik dan penyelesaian masalah.</li>
+<li>Permainan mengenal huruf dan perkataan.</li>
+<li>Aktiviti mengenal nombor dan mengira.</li>
+<li>Permainan mengawal robot menggunakan arahan.</li>
+<li>Aktiviti pemerhatian dan padanan.</li>
+<li>Cabaran koordinasi tangan dan mata.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">✨</span><span>Setiap permainan mempunyai cara bermain dan cabaran tersendiri.</span></p>
+<h2>Kenapa Permainan Pendidikan Bagus untuk Kanak-Kanak?</h2>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧒</span><span>Bermain merupakan sebahagian penting daripada perkembangan awal kanak-kanak.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌈</span><span>Melalui permainan yang sesuai, anak-anak berpeluang meneroka persekitaran, menggunakan imaginasi, mencuba idea baharu dan mempelajari pelbagai kemahiran.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🗺️</span><span>Contohnya, apabila anak bermain maze, mereka perlu mencari laluan yang betul.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Apabila mereka bermain puzzle, mereka perlu memikirkan susunan objek.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🤖</span><span>Apabila mereka mengawal robot, mereka perlu memahami arahan dan merancang pergerakan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧠</span><span>Aktiviti sebegini boleh menyediakan peluang untuk melatih beberapa kemahiran penting.</span></p>
+<h3>1. Pemikiran Logik</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Permainan puzzle dan susunan membantu anak berlatih mengenal corak, membuat perbandingan dan memahami hubungan antara objek.</span></p>
+<h3>2. Kemahiran Menyelesaikan Masalah</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💡</span><span>Apabila berhadapan dengan halangan, anak digalakkan mencuba strategi berbeza sehingga menemui penyelesaian.</span></p>
+<h3>3. Fokus dan Pemerhatian</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔍</span><span>Aktiviti mencari objek, mengenal perbezaan dan menyelesaikan cabaran visual menggalakkan anak memberi perhatian kepada perincian.</span></p>
+<h3>4. Koordinasi Tangan dan Mata</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">👆</span><span>Permainan yang menggunakan sentuhan, seret dan lepas serta kawalan pergerakan memberi peluang untuk berlatih koordinasi ketika menggunakan peranti.</span></p>
+<h3>5. Kreativiti dan Imaginasi</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌈</span><span>Dunia permainan yang penuh dengan watak dan pengembaraan memberi ruang kepada anak meneroka pelbagai situasi imaginatif.</span></p>
+<h3>6. Belajar Melalui Percubaan</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💪</span><span>Dalam permainan, kesilapan bukanlah penamat.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔄</span><span>Anak boleh mencuba semula, menukar strategi dan belajar daripada pengalaman sebelumnya.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">⚖️</span><span>Walau bagaimanapun, permainan digital paling bermanfaat apabila dipilih mengikut kemampuan anak dan digunakan secara seimbang dengan aktiviti fizikal, sosial serta pembelajaran lain.</span></p>
+<h2>Kenali Watak-Watak Comel Wasza Arcade</h2>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎮</span><span>Wasza Arcade bukan sekadar koleksi permainan biasa.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌟</span><span>Ia turut memperkenalkan dunia permainan yang dihuni oleh pelbagai watak comel dengan personaliti dan pengembaraan tersendiri.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">📌</span><span>Antaranya:</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🐸</span><span><strong>Jojo si Katak</strong></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🗺️</span><span>Jojo ialah watak pengembara yang berani menghadapi halangan, meneroka kawasan baharu dan menyelesaikan pelbagai cabaran.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🐰</span><span><strong>Lola si Arnab</strong></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔤</span><span>Lola membawa anak-anak ke dalam aktiviti bahasa, permainan mencari penyelesaian dan pengembaraan yang menarik.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🐹</span><span><strong>Capy</strong></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎨</span><span>Capy ialah watak comel yang menemani kanak-kanak dalam aktiviti santai seperti mengenal nombor, huruf dan mewarna.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🤖</span><span><strong>Bobot</strong></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💻</span><span>Bobot ialah robot kecil yang memperkenalkan permainan berasaskan arahan, logik dan pemikiran komputasional.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🛠️</span><span><strong>Dodo</strong></span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Dodo mengajak anak-anak meneroka aktiviti pembinaan dan puzzle yang memerlukan pemerhatian serta perancangan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌈</span><span>Setiap watak menjadikan dunia Wasza Arcade lebih ceria dan dekat dengan imaginasi kanak-kanak.</span></p>
+<h2>Antara Game Menarik dalam Wasza Arcade</h2>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎮</span><span>Wasza Arcade menawarkan pelbagai jenis permainan supaya anak-anak tidak hanya bermain dengan satu mekanik yang sama.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔎</span><span>Mari kenali beberapa permainan menarik yang boleh diterokai.</span></p>
+<h3>1. Jeli Jeli – Puzzle Warna yang Comel!</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌈</span><span>Bayangkan jeli-jeli kecil yang comel dengan pelbagai warna!</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Dalam Jeli Jeli, anak-anak perlu menyusun jeli berdasarkan warna dan menyelesaikan cabaran puzzle yang diberikan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧠</span><span>Walaupun nampak mudah, pemain perlu memerhati kedudukan jeli dan memikirkan langkah yang sesuai sebelum membuat pergerakan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span><strong>Apa yang anak boleh pelajari?</strong></span></p>
+<ul>
+<li>Mengenal dan membezakan warna.</li>
+<li>Mengelaskan objek mengikut ciri.</li>
+<li>Merancang pergerakan.</li>
+<li>Menggunakan pemikiran logik.</li>
+<li>Berlatih sabar dan mencuba semula.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Permainan ini sesuai untuk anak yang gemar aktiviti menyusun, memadankan dan menyelesaikan puzzle visual.</span></p>
+<h3>2. Misi Bobot – Belajar Coding Tanpa Perlu Menulis Kod!</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💻</span><span>Siapa kata kanak-kanak kecil tidak boleh mengenali konsep coding?</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🤖</span><span>Dalam Misi Bobot, anak-anak membantu robot comel menyelesaikan pelbagai misi menggunakan arahan pergerakan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">➡️</span><span>Mereka perlu menyusun arahan supaya Bobot dapat bergerak ke destinasi yang ditetapkan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧭</span><span>Contohnya, anak perlu memikirkan bila robot perlu bergerak ke hadapan, membelok atau menukar arah.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔍</span><span>Setiap cabaran memerlukan pemerhatian dan perancangan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span><strong>Apa yang anak boleh pelajari?</strong></span></p>
+<ul>
+<li>Konsep asas pemikiran komputasional.</li>
+<li>Susunan arahan atau sequencing.</li>
+<li>Mengenal arah dan pergerakan.</li>
+<li>Merancang laluan.</li>
+<li>Memahami hubungan sebab dan akibat.</li>
+<li>Menyelesaikan masalah secara berperingkat.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💡</span><span>Misi Bobot bukan kelas pengaturcaraan formal, tetapi permainan yang memperkenalkan cara berfikir seperti seorang pengatur cara.</span></p>
+<h3>3. Selamatkan Lola – Belajar Bahasa Melayu Melalui Permainan</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🐰</span><span>Oh tidak! Lola memerlukan bantuan!</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔤</span><span>Dalam permainan Selamatkan Lola, anak-anak perlu menggunakan pengetahuan huruf dan perkataan untuk menyelesaikan cabaran.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔎</span><span>Mereka perlu mengenal pasti huruf yang sesuai dan membentuk jawapan bagi membantu Lola.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">📚</span><span>Aktiviti ini menggabungkan permainan dengan latihan Bahasa Melayu secara interaktif.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span><strong>Apa yang anak boleh pelajari?</strong></span></p>
+<ul>
+<li>Mengenal huruf.</li>
+<li>Membina kosa kata.</li>
+<li>Mengeja perkataan.</li>
+<li>Membuat pilihan berdasarkan petunjuk.</li>
+<li>Menggunakan pemerhatian dan penaakulan.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔡</span><span>Permainan ini lebih sesuai untuk anak yang sudah mula mengenali huruf dan perkataan mudah.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><span>Ibu bapa juga boleh menemani anak dan membantu mereka menyebut perkataan yang ditemui.</span></p>
+<h3>4. CapyPlay – Pelbagai Aktiviti Bersama Capy!</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🐹</span><span>Untuk anak yang suka permainan santai dan watak comel, CapyPlay menawarkan pelbagai aktiviti interaktif.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎨</span><span>Anak-anak boleh meneroka aktiviti seperti mengenal nombor, huruf vokal, mewarna dan berinteraksi dengan Capy.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌱</span><span>Aktivitinya lebih santai dan memberi ruang kepada kanak-kanak untuk mencuba mengikut kemampuan sendiri.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span><strong>Apa yang anak boleh pelajari?</strong></span></p>
+<ul>
+<li>Pengenalan nombor asas.</li>
+<li>Pengecaman huruf vokal.</li>
+<li>Pengecaman warna.</li>
+<li>Koordinasi tangan dan mata.</li>
+<li>Membuat pilihan mudah.</li>
+<li>Kreativiti melalui aktiviti mewarna.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">📱</span><span>CapyPlay boleh menjadi antara pilihan permainan awal untuk kanak-kanak yang baru berjinak-jinak dengan aktiviti digital.</span></p>
+<h3>5. Dodo Si Pembina – Jom Bina dan Selesaikan Puzzle!</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🛠️</span><span>Dalam Dodo Si Pembina, anak-anak membantu Dodo menyelesaikan cabaran pembinaan melalui permainan puzzle.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔍</span><span>Mereka perlu memerhati kedudukan objek, memahami keadaan dan mencari cara untuk melengkapkan misi.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧠</span><span>Permainan ini mengajak anak-anak berfikir sebelum bertindak.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span><strong>Apa yang anak boleh pelajari?</strong></span></p>
+<ul>
+<li>Pemikiran ruang.</li>
+<li>Perancangan langkah.</li>
+<li>Penyelesaian masalah.</li>
+<li>Pemerhatian visual.</li>
+<li>Logik asas.</li>
+<li>Hubungan antara objek.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">💡</span><span>Anak-anak boleh belajar bahawa kadangkala, untuk menyelesaikan satu masalah, kita perlu mencuba lebih daripada satu cara.</span></p>
+<h3>6. Jojo Math Adventure – Pengembaraan Bersama Jojo!</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🐸</span><span>Jom ikut Jojo si Katak meneroka dunia pengembaraan yang penuh dengan cabaran!</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🔢</span><span>Jojo Math Adventure menggabungkan permainan platformer dengan aktiviti matematik awal.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🕹️</span><span>Anak-anak perlu mengawal Jojo, bergerak melalui halangan dan menyelesaikan cabaran sepanjang perjalanan.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🚀</span><span>Berbeza dengan latihan matematik biasa, permainan ini membawa elemen pergerakan, penerokaan dan aksi ke dalam pengalaman bermain.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎓</span><span><strong>Apa yang anak boleh pelajari?</strong></span></p>
+<ul>
+<li>Pengenalan konsep matematik awal.</li>
+<li>Pemerhatian.</li>
+<li>Koordinasi tangan dan mata.</li>
+<li>Membuat keputusan.</li>
+<li>Penyelesaian masalah.</li>
+<li>Ketekunan ketika menghadapi cabaran.</li>
+</ul>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🏃</span><span>Permainan ini sesuai untuk anak yang sukakan pengembaraan dan aktiviti yang lebih aktif.</span></p>
+<h2>Apa yang Menjadikan Wasza Arcade Berbeza?</h2>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌐</span><span>Terdapat banyak permainan pendidikan kanak-kanak di internet.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">✨</span><span>Namun, Wasza Arcade dibangunkan dengan memberi penekanan kepada pengalaman bermain yang menyeronokkan, bukan semata-mata menjawab soalan.</span></p>
+<h3>1. Bukan Sekadar Pilih Jawapan A, B atau C</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧩</span><span>Anak-anak boleh menggerakkan watak, menyusun objek, mengawal robot, mencari laluan dan menyelesaikan puzzle.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🎮</span><span>Setiap aktiviti menawarkan cara bermain yang berbeza.</span></p>
+<h3>2. Pelbagai Jenis Permainan dalam Satu Platform</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">👨‍👩‍👧‍👦</span><span>Daripada permainan santai hingga cabaran logik dan pengembaraan, ibu bapa boleh memilih aktiviti berdasarkan minat anak.</span></p>
+<h3>3. Watak Comel dan Dunia Permainan yang Ceria</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌈</span><span>Jojo, Lola, Capy, Bobot dan Dodo menjadikan pengalaman permainan lebih menarik dan mesra kanak-kanak.</span></p>
+<h3>4. Sesuai untuk Pembelajaran Awal</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧠</span><span>Aktiviti memberi peluang kepada anak berlatih kemahiran seperti pemerhatian, pengecaman warna, bahasa, nombor dan penyelesaian masalah.</span></p>
+<h3>5. Boleh Diakses Melalui Pelayar Web</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌐</span><span>Tidak perlu memasang aplikasi khas untuk mengakses platform. Pengguna boleh membuka Wasza Arcade melalui pelayar web pada peranti yang serasi.</span></p>
+<h3>6. Koleksi Permainan yang Terus Dikembangkan</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🚀</span><span>Wasza Arcade akan terus dikembangkan dengan pelbagai permainan, cabaran dan pengembaraan baharu dari semasa ke semasa.</span></p>
+<h2>Wasza Arcade Sesuai untuk Umur Berapa?</h2>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🧒</span><span>Wasza Arcade dibangunkan dengan sasaran utama kanak-kanak berumur 3 hingga 7 tahun.</span></p>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">📊</span><span>Walau bagaimanapun, setiap permainan mempunyai tahap kesukaran berbeza.</span></p>
+<h3>Umur 3–4 Tahun</h3>
+<p class="article-paragraph"><span class="paragraph-icon" aria-hidden="true">🌱</span><span>Untuk kanak-kanak yang baru mengenali permainan digital, mulakan dengan aktiviti mudah seperti:</span></p>
+<ul>
+<li>Mengenal warna.</li>
+<li>Mengenal nombor.</li>
+<li>Mengenal huruf vokal.</li>
+<li>Aktiviti sentuhan dan padanan.</li>
+<li>Mewarna dan permainan santai.</li>
+</ul>
+</section></main>
+<footer id="foot"></footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<div class="bar"><div class="wrap"><div><strong id="cn">0 items</strong><div style="color:var(--mut);font-size:13px" id="ct">RM 0.00</div></div><button class="pri" id="open-cart">View cart &amp; checkout</button></div></div>
+
+<div class="ov" id="ovp"><div class="sheet" id="pd"></div></div>
+<div class="ov" id="ovc"><div class="sheet"><div class="in" id="cd"></div></div></div>
+<div class="ov" id="ovs"><div class="sheet"><div class="in" id="sd"></div></div></div>
+👉<span><a href="https://arcade.waszaedukids.com/">Terokai Wasza Arcade di Sini</a></span></p>
+<script>
+/* ---------- DATA: this is all a reseller supplies ---------- */
+const STORES={
+ s:{name:"KaryaPixel",tag:"Aplikasi Pendidikan dan penggunaan secara dgital, 2-12 Years Old",wa:"60122955489",acc:"#D8A7B1",acc2:"#C88C99",light:true,hero:"images/banner.webp",detailHero:"images/character.png",logo:"data:image/webp;base64,UklGRrAbAABXRUJQVlA4IKQbAADQaACdASoAAQABPjEYikMiIaEUGxTgIAMEtDdwuUXuP94/DnwKoddf/IX+pfsB8mPBfNB2M+w/l7+rf8//K8UhPf9J+4D3x/F/1L/I/2z90/7X///rV/o/9h7FvMA/iP8W/wH97/dr+z///5nP1V9xvmA/n/9q/9P+u95L/Gf7z/Je+P+/f6n/X+4B/Nf8R/5ewO/dz2Av2x9XD/fftN/yPko/aP/x/5n9//oH/nH9h/3v7df/j5AP3/9gD1MP4B2SuZW8yBo5+s9d/Y/wAvxz+Zf67fSQAfWjzypun2/qAcDCZCzhvl3+w9gb+b/3H04PZH+2X//9xT9jP/+WT1/LYZg8q5N+xkOtvFxKTpZtYyHq4Vby8d2/npe1uaieTjN1v0bVxyTcLQds4Xjzn83KLKUT1KmCdBTv4NAGGplijeTZ6nkaqGOqbjke53KAVW48NYuWG1hmZrJs0ipT3RS6R170TqTt/hRrcMk+bdGhWdOS+ve1SHEfAVC0Z2NdOaBn/FZBzBPJNRN4Vb8A6UyFPZv3Vy65QRFeXgX6R/Yzkp/56J6x9YY2P//o8uwxv76udNrFVT2DTZBlglEByX8niMTLPjBkoh+l7BGphjgwm4BEtoP6dagxp8R7jUR+e2kxoTp54QKGgtfLg66KiBMQSpDMNeEPb4SoN4M1PqTGOnJGn95muT05tGtj0Z+wD9plEnN8xFntUCVTlzAd9/fQO4GyMSzL81Rnzc1aYAbGJkN/sjq6m7J1z5FbPanZ8Qi3agxGUgKpB5DPYH1eXxvzlO0kuSe0qc4zrsvj2Ck/okipT/c/9GgBsp/23FYWdqEhStWvMYMPxXe7NDTe/UOfAPIJongfVeDWPeMLyziiAKO8uA8jtzlJThG/EXcIDbvh/Em6ofWxo5LeMasmS59yxdG7KRPwhLXNqss4cdnFDRJPGlsrathBYZa5qd0veapiLqjXsTb22XT6jBNLa5TQ0Oy5wQU2K1WMKdQZGw2zBntwHdzs8uA351gz5cYjI5p1LwmZ+7+NEwJPnVR+8RkwiuzDeF8zFbeDD4raNS9ceW013jnksZ/P3YCn5XnttU1i92jyidyPy2muweVcHNjsp29lsbB5Vyb9jIdlzc0AAP7/yTAAKL5njsFULxktxX5tHCdKtZCyy6u0iNR0grMGv1KzLGRr5SQvIQbw3HydW8yZc0I+AX+voMnjfeSP7/4Y79Cf29aBxyhkpdypSH/iT2XZjqtHVUhSqDDDoABPXSepv79lbeToLzItoY5QcKjc7Xeq+Q1Nyo2RVtvf9shM09KFXl+M280ItfnFLe4TCk46V9IdOHEtmdkbb1KKJyKYybFkseVU4ZNFpu+5NXsalDZd29SsANT4vwTWvy+g5/2R8PtfVEOM7D2ZQw6mlGaK8YsC1tZktFQTp21mB0GV92LbhMGyZkBeBztvUXEN07ovdk4EUNXN7p7L59WlEpaC0RZX8S5GxDGz5CG3XrvIj1pikaxPHiszufLvlzThlYP4K0s6hhyE/GMuvlm4yzPDB5aaKiyOGtdN5f9EckrYX34Z+HOmLfme2ba2YbFz02YEZPyLcZUGcbvm39sLRdNV+awHNb4Z1ZLBv1JHLyCrAUyKeTpZVi+xyTNufU8ZzOxzuOMtDiwo112nqRa9YnfXPalJuDGEnKg6hNsMISz3VBQayl0kBGDZZeW+oj+W4FVU0uDWEmlJ28dCuYAzuXnPUnNmM39/hf5wv3vaNJ8i6Xd9VEsiY+N5JMaQWPKhgTdPLYJj+vt0Mv1yMa8IyHZUEGaQvRK85ykfcnATjPSji8DEcZzbZDPyD+FvESSUY6rAZJC9K2SC5Aj9zD2dI7BUiZ6/Zp/obn2BZTV1WvkXimUKPxU7WFfdUtTYbOCCR85uGGIHQbzc5zrDqCN+mrJE3tr/0Ts0TaXzYSdaKKNXb8mdt82w/Mcm4/arj7I4J8OQn4xcKOQ0nfuiXFYMRH0jqe0mo8uYdfmAApzoSrcKnfW4F5QQ3Ts5U45IP6roKNrUP8THD+/HgUiNF3TjKrb/JqAaACVKdD8KF/b7HC51otAOl0XBhIWf84Xd8O/b6AY6Xqb/HqsGRnBq0/xgBM3K/wtNa4rY1ArIrwLBV+p23xMsh4hOtHNGx7ZRiT4nfjt8+rszsT1s61kYEZBG22pC/wQRu6vX1d4UEhud3j3BnKeU9Mvi/RNqEJ9igrmNYHIOrIcYbP7bSj+P4Rfi0O5z52+TznW+kf2wFRKDGF8+pOvZr3mg+AacvWsWukqAGK9wNhD7tOSM6lLiaB42YRvtDZF0Uq1kmDdtJLR3zDw5N+5lYFcuyL1QjQRZtT+f+ONK1Ab3FLejGtxbqhUFbsqtVhngIg6E77BisGjQGESqur035fshrwJUhaZ4COskkWtVjFAbfk+b7nLt1dxSuU2rHsPu6irBeix3kZfyAzJFKUAIxSbiYY4g+Nb7iMd97umt5p+QKks0GAPSAbREWuuEPdux1kBQgSX+kfAaVPAACpCSqbsQcuqLydQg5QpeBYSQOth4jTzlWLJ5C4i1G8TVsqpvIqa6cMGW+urGjjl6GHqDGy3JRd90kIHur8Pu3ZvCWVJeyYyPnf5AM2MZPyqexkDmMGTWAKoBipB4m0VlPhP7DP/P/fBsk903Dx1PiFY6UvIyV7N/U86vi1o3AubOpkIrhTaomMMqbxrwsYjKiRAqvW9/Jz6hJyznW31j+uisgsRGw0A1BJtkJYODqVCGpNBL5HgIDudFgYe+TGaO3qDYAogG21OUfpmLoKy3IHOfUvPNk3ycREc77O7wxbE8ghbzFu5IPFbymbSyUCqHBdMsNGvQ4shfBrj6hp6jfrAzNpCzoXCuBqc+KBfItzly557Ahd2yvzG8ZploLMUGm6qTfy8/zWgjnmESkP34nTRg0ePQeJCCH6OTV2YyYCMGh3RQqn9DElp4NfIA9qqLDEG2XNBxYeONJzfERSknbtKe3O8IpOqR3MWco3HT88orVdQ1idrC1imW6691egFHCjwp7tvkaYf4Gxuw9+5tYG5ZVnWqA9B0jOSklJctgiTSGmc3EurtcJ7KNJmyIbeg4i79Susp022Frv2CrymVKX1yXTXxwTPlPD4AnlA+l5w/pRNLNA/60m99S+fxH0jhPj0Gwnx+HYD9SbhgFQJf1PgDV9u9SzsyWnhEuprIW9EryopSdU/vtZ27jiZmk0uwcH4AyplO/JnF6JdDhGv1N0LyZAdjG5mU1rz/cLATCFLZQVvd1W2m9AyG2e9Y51K3YqrilLiHdCo7P1j4+Iy34NGGuj72nOzxwhlGmXJc9xneDWgf3jH2FY8bvP94dUGdRQFli/oh3+GbMEZnOn/cJ3k+pfo7LIPtgPQ3LII4GWHBdalP1xi039tdinNDAPNpyxmqEomPHzkW9uOvoPthsTmG6PCre2JcSTEnJ1a4EqYhNAL6IzMCHAz7FNXDJA8fqCWXbA4Jv1qPVK12wFzNzUO4jJd4WQr22BDvi9YjdlOm5V3M2zWUrKeG1BxL1nfWqBHHDhTnCXAb2nz4KObGKyl4nTIKDxC5aLCig9RIZ66fCR7w8O7LnmXsPldexd9gm1nUrlZ+ddDmVosUV7RWy18TR0qY++msb95yj16w0BPuhWnaJ+qyXGSVUkIn14NhrWltkQzBAOsxEWXVf/X8aAA048qgFBVUOU/M/rX58w3R4OxuRgmwkiHlWnlPOJsLdkZLPX1qIzygz5OgCjz29ortucjmvcVtApeze6ZbFT7ooQo02XIQvxREz2F11hpKJ2PlJ2rc4JfbYw9dP2uoGdGOQJnYu5SgIUKUw2PjZF8csgXWzWgmtXr7tagGTDPoN45rO33ExaZKr6MWqq0WNCchSKXRx1UlefjaDUA/XoPUSKPIjSQ/iy71BhS/9bhF82jP9Jrr+XpgXn5uoYckk/lnHNg2ZVxPtzI4RXuKRoYGco/oY+lkIZbXlP/6qsFtyUeePJWQWrH/lP6Lwi496N4EAn+cZ+KLxDrKAnKf++zguBHSTCtXrnXeRH9md7ghk/cr0uuNvLEkxGYhMRZ57nGNGVUlzP344mgdNycmR4sdJB5AWVu2RaKwK67XqncD2LzrJ6w5iSb2QEdX2d7t26SZVtef8Tetvwdsv739AVPvTnnldezf0NBSAPeV3SMXJd7Ye1TrE/3R2VPrF1/ixAvi0yKeqVkYBG1SmGD21IiUJb6RY0iTZOsKPQeKH57sk7pUXFdvoE3hRjScEOG/TlFTrBt8gYhJ+UCo/SCIcHaf6WwlGHl2SXwFu/AtBh6oiYM6n26EESsyqaPqkPWzzPfeGP5o57WTzI96tEYEiVAfNEXdJbLMTHmaXi/BfwHMEK/Hhbt6eKleQhm3A20EWSXWWDxJyLjDgIBpKTh/LF2w0YCvDE8Qwy1mtN6Z8dSyu9ijQ+FA4spfHsnsTg6sEmoELXIwszfmdIJIsuwPJ2/cHbibSAmUbaGPbrEY2XY2Wf70hxVwIV5w4kaa1dzuxRioqMldN01ffWw4z4Jdxti5SlYACjsxS4GVQTrXfPHfK8iDy4EZQ+s6fy9hIWai+o/hpi3rjAT0VAxukE/MtkMdtgTkq7xTd7z4W8tQOWI3aL7lt+mYkQIF0vQhRx4NLaokiSFx5vco0Al2PKGrBzEDhR+U5xg66XhwEyScmtAUjzs4XIj89GQiLvF/ghqO5N+oPbuXmfyq0cXV0OoE85VtVet+O8n0ZXwpq66FzolskPPLm3CEMAKq5lIrW692I55yoHQ0IP53Jmo4iZrFd9Qv7/9dKc8tK/zuh07ScWf4kuLCjoIwik238hKAmaRMEFgwNI06X+vCdSac3g03e6T0CciPBfQ5mVzYyPDFF19HzsLPRjHvk8BFOp9VTtSw6e94JX4wNVMV4PcL0+JMpuqJGs/jtmLP8v2skdDxu0exkAbrImeB4oPKFQBSvW4RIkjo8VWjxLTSAPeOCvJhooqmPnSSrWQnI4KukywL4NtEY91cBeuNnG8LVhgiSibT56NZ/keuUenujjJalP8mR0vAqV9Wzu0BemZOdu6eZITPFgM0j/HKOYBqZob/fUf1WtlO5yn0upRWFURk69QnwXk2+Nh0Tg5kLlXuaOgF5d7qvGQ/d2AyuRBmqVD5eQfyfCVp1ThhEkpMNjIOgHQxfqdg6/ib7uVLWBFzSBkAOTxlqpPynMpkyciDz7YDaaBpZNBwBfGibQE+1t7lZ0prCElMJQHhSHChRojDfvX3ghVUEEDbV0282I31DQ5mWy5ZmsLblyNMMgetlXsDeYF+o1FfCiZdjUIdhGZID++P0QnmFDkJUb8JPb4PHdXDXk5gVYLZsR5dGoHUmhiV9csWRuIRUZnMY20TWPxpxq3Hkt+8ccYUjasHwjnyepxVLV7W0qgWfzYhg8wKU5wxXZw7dLXoZrnDscy2ZbOZx3rhxa25fesaPcASd8ZMzHJiCISG8ZwGOTMmyM/kLmamdFDyVb1d67dG+STEmUM4n7Hir64vV3RWJJWAv++oEA5wJSbywUgjohxmI6F5Y9ILY2JFuTCBqBOxRu993Rk03OBYInwLGNo7e7UWotM3xUoq1EcLmFtX/IixJGrt4eCzcokQBltla+KqSKJOXrtuRYQ1SaLEdHipZ0EiloyscRtBPr9hJEM7icB9tN1xYEjGqR6PdzUBWXeYHxlS1kvu3nrFAfKrTaEz7d+7mppjj8cI53AWcVfrcTHoGtIrIy6mdohk1BdLg49+BBMOt4lpev9B4rGuN6LRIdQ/05mhlZ7TugmRnzeD5mgfT398X7wQUjkQ2icPZvxEcGfTI7bQZugvJvy+h5uURpwKMA2IceSK2e/yW30XrwtJGG51NYc5F1vqZ3DNFguC0DlRQyXRjA9VKzGRZl4iu3uTtvmsFwPtLv7uVy5GGxouSYi4b+3tuFj7YDNT4gPGi8J8Ukl6vBSwf1aoajYfEObqwBqY68rm82DTtuO0lAX5JizNgiWNZmE4qI2apTBi1j/a3NJcVGTRV6c/CAtC0XHf3UrWlXigW708249CjCKjSO8c9WjUy/b5AvkwVd4pu/Nt/4lCeayuuDisOfvxDaLrsGIVoGFTUSXaFhjNVShC7QY7ICZsL/gyOuvsh/I0LRBhOp40y4Q0ziBQwiSvrUjPmSDunjzYnhGyYPPhHb3jckRtzSLop/ZWlEGsBR9uue+cb/oBNGlCACX0x6LkYLYaMjXCQBBgjgWBNuVFa6ckxbV2Bq80Gop6h1fJfmcCpm1SoI8TlOnUOoiQDfTVlDqkamjfoH4i9x25scxpOlW/sfhs8QdOVfJIQz7GwFZkt4J30dZOyoCXNxZgAwvQR5bLS9CofStFC0Cl8OBG8NTNHiFOEpAMcsDflN/xG5ksoGgrA7pMfOh4FZluYweGmy2NJ4b2WeWddL/VDgX7JNO2QMlzLsFbH94qY8YAJFaedlXgjDzRz3gjsADAhjRF4Q82aOmPJAXuN6x+NP9eexv3rVehHjWc3rCsHQcVq3kgmzYb3xDTiD3GE38ibASFcUhr9woRhe/9oyRq3V7Uv8qt9Gh8uR5EcOlX1yxZG4c4gJLqwXFdPhp0sF92BUlknprZJeq4YHsPWNcttr1+dorMj/RKZqmZuVoBqyNHGP990kwEH0OKVodg4w7OKxoJHXvwiTf0NVflh5unDOP9JLGwGr/fFMC0CgU9/F5GTiVDfpJymk6UY0BQW16ofXJI7waNZtJzBGRR0c9gt1UQiD/CM3nT5JRoOKszpxw/SRSbKkpR55pCBahLEXfeypLgfbM5YJYGBqH2Y798/gezUvLPUKCHKXtazY7odMBOSJSOr3Q+pwn3k4gRPa4jNzCOxvU+nOWkocDUHCqdwD2RIeMaVe80LjZ6X91uGyfftPNM1vKy4EJxpA2yl6RkaJ1KPPyQoNedcEv52410ePCMhhdFufkjudicuOI7ZqQr3GHzIH3g63iflQGvXaY13EEHcw2CulYYKlylyaG3Z0deCeYtWV8px6fTpR3t679grQJPOJSgV+/7D/oKbeqGw+tsmMst81Q2mef1kqd2UbeLou43DUP1PI5o4Po1HkLM4mz1CKKuJoMuRTSNlJw43XZOiEc1n5MPRxEqlrQOuEcF2Q4zIAvf+1HyYCwurhZiHTcCCU+UTGGztT+j6Rba6AmycKkAAAOoAQnbcfFyTZupPXONqbLnLfvA83gp6g/V+37orC1DsmjGVsUYNCSNxFNL1L+Bxdkch+7mzkgaNPSpZcpA1IyAFbJ/65VPUrBlehws82d13a+bFtJt08Z0P3RHIqgSVKea6UEmi3cjiBFnN6wxEU+eUlL4Ps/uDkPyjE8d11d77ww8+i8S+qJQfErKl1xXAhCHiieAfSegLo8lI4HdtOGob3Y73cvqk3gxuE0bT3fYvaqZlH6PMQOsL5AuXb5P99QhpHtUbv5mkgclCRs/KjTVv3rpLNU5zXDbl8/cbTgO/8cILsetG1OHIhGnPqWXe4+AElOFR8toQcffhu3mCeTTgtS56q3Xai/wQiQ2+Ehy5RxyUt9xGo6ar14/0ABE7pg++ZxMGIplFhl1fWP/codfdPaXs7qMQAGNzeJ9i4gEA4QO+j4D25smkewVPyZouJxicdQ3d25uEL9POIogdGavS0KEOPpaNPGTe+ldHk6Ci9F/YSI/s/LuX7cMJT7b5wKftXQOvy1CRrd8ZUfCp0SiLxiI8oXfWzEYDvpk8HaRYP2XjpeR0lx7JZumWxN1ceMYUn8XHFjJfg64Tushwe6olsgfq/mlVdNIgiwLDCtg1IjS9v3c2w9vEZ/TFIIQlwtoUs1Y2PaI78TOOFCdeVYTQ2blqvMtr112KCBzf9lGlz76c2KSdZea3Tog6pHc/M9CKoF8dcGhqiH+tQbRlu6RLeq8LGBUfs7rAtJ2Fjz7Mnw6SnpRH9Mywwd4qYzktQ5jcuWQ+8w8P4rOVG9a/L8cQe74xlpfPjWI8aUP4EhW6r58Ctpiw3z6WVvK1YoAjTDQW33cLPeFnmhM24Rf58NLXrvx4Zzz1tIx03wBajKKQE8JIEnz9mct+lrDY1F7xdUpi+xyz87yNAjWsNmfzl2YtZJLGpE7uAM/oVcGSQabMYY+z1Q4w32vw7gAtlwtIt7PcuJs0B4nJUxt6T2Yp1LRcZo1kAHHG8fdkJW0IphUCy33Mj0m2UIfgeyB/pWFg4pb2Iur4TjDuDoRNJ+m5hk2TSHdbkzbtDCK6ugqsrhHRMro7RVCBxsv2PUSwukcq+66BuQPfXbISBidhflYrF+WL/pVFhzpHOzG1ALDXhfEazPtC56U7w8qVZM1V+3fW9+kWI36OiIGFB1tTlb4F5Z4aQ5VK0tMCTDVWhHNtIgFwUmp7Kw7EnLARu4cYyhAiNETG7PYiyvQrA0cTPNsrnwTlJPfy6X42G3eBkp87aj6bfQuWJfgBHYPpYspQJcCnq+qgQfvhXEIB1y9qc1BhPrYzP3bq6gVhzSKrcF+vI3fg87V1OsU+ssqymirSStzQa5Qc0+QWVV3OI52LBJVZFsPw+prjrUXAAynjSYnMQu9qXilN0jzRxYi0j2I5DqbVNgDYX/aZSrjyZhkSkF0SAuUU5BRRwAkYFgBytHSJtsJTo7uuw6BYD3Emjs2LuHQnIzPcp5R7X+gOku+DNE2PDh18AO0U/ZshlaaxZLKVmvVWhXzPffKEdsa+FyWJVOFMxZwF3GW2wYPaVzi6TGm74cgs7OhgmRIwJUgD8LuERX4uYeEXvSXIfMumX+fr849Md9luW3OcaGUze88nzx3XYDxXb9XVa5PfpknqWXr5wbNImk+rSPLteQhzQkecIQZfSWFVBkNR/TsSzgTStXpP1xqzlu7bGBCEaIGy30FGyLUZNCvQel1l8bSd4yv87ym9nfBTHzNCW+MljaD7QvJFFKa9f1Eqj4AWGmcwE2rMN5UTOx+TTsT6PmWL6JiOjO/62SmQ/5KoHmhG1+wMg2KAzFHq8r8xcERw77QHIeEbRo/PrLM+gOc3A+0v2/lo/tr3TdKKobxmhmxZW0oSnc+UmLZTrvJIhNcwv9Ryk0bKXtt3iRqU/ARqzfiQyAAAYrP34jQbxEg4UKxrDcBbHTDPt54j2NQ9GaRq4K7eO7YBvZUKI6+9HTcp/pSaM1FYEEeQta+RZTQ0W8lnWUDAB3oWYugUsAPaKoCzMgKjDW8Zynr8y6CWUzC4oBpBsu2/pqKVJhdNl5WrfI5EseA9Yu8jrmq+NZToxW8WkcbmrKJc4NMZlACXczjQDpS3uFTc8BGaHqAit1tZzQbr2S/5MqmGiuOcIG7pICIOlO1620euPnUtlYXyLRJfmV2cD7kyAAC49ypkqnGwIYKlryOaB7kmmaJSR2AENOIQA3AwT1jtIWR77nDcndYsbQAAAAAAA==",account:"Mohd Zakiyuddin",bank:"GX Bank",qr:"images/gx_qr.jpeg",
+  products:[
+   {id:"p8",cat:"Laman Utama",sub:"Games",emoji:"🎮",hue:270,name:"Wasza Arcade",
+	short:"Portal permainan PRO/VIP · Sesuai untuk kanak-kanak Umur 3–7 tahun keatas · Lesen MRR",price:19,tag:"Harga Promosi",long:"Kenalkan Wasza Arcade PRO : dunia permainan digital yang ceria untuk anak 3–7 tahun dan pengguna dewasa untuk mengisi masa lapang. Bukan sekadar untuk anak bermain, pembelian ini turut disertakan lesen MRR untuk menjual semula akses portal.\n\n🎮 Keistimewaan Wasza Arcade PRO/VIP\n✅ Akses permainan PRO/VIP melalui kod yang sah\n✅ Fungsi Skrin Penuh/FullScreen untuk bantu anak-anak anda fokus\n🌟 Koleksi permainan pendidikan interaktif\n🧠 Merangsang pemikiran logik dan kreativiti\n🧩 Pelbagai permainan puzzle dan pengembaraan\n🔢 Pembelajaran matematik dan bahasa\n👨‍👩‍👧‍👦 Fungsi kawalan masa bermain ibu bapa\n📱 Sesuai untuk Android, iOS, tablet dan komputer\n🌐 Akses terus melalui pelayar web\n💎 Akses permainan PRO/VIP\n💰 Lesen MRR untuk menjual semula akses Wasza Arcade\n\n📌 Sila ambil maklum, setiap pembelian adalah muktamad dan pengembalian semula pembayaran adalah tidak dibenarkan",
+ imgs:[
+    "images/Main.png",
+    "images/gajah.png",
+    "images/jeli.png",
+    "images/lola.png",
+    "images/cat.png"]}]}
+};
+/* ---------- APP ---------- */
+const $=id=>document.getElementById(id), rm=n=>"RM "+n.toFixed(2);
+let S,cart={},cat="All",sub="",qry="",showAll=false,slide=0,cur=null;
+const grad=p=>`linear-gradient(135deg,hsl(${p.hue} 55% 52%),hsl(${(p.hue+45)%360} 55% 38%))`;
+function load(k){S=STORES[k];cart={};built=false;cat="All";qry="";
+ document.documentElement.style.setProperty("--acc",S.acc);document.documentElement.style.setProperty("--acc2",S.acc2||S.acc);
+ document.title=S.name;
+ $("foot").textContent="© "+S.name+" · Orders confirmed on WhatsApp";
+ const h=$("banner");h.style.backgroundImage=S.hero?`url("${S.hero}")`:"none";
+ const dh=$("detail-banner");dh.style.backgroundImage=S.detailHero?`url("${S.detailHero}")`:"none";
+ $("fab").href=`https://api.whatsapp.com/send?phone=${S.wa}&text=${encodeURIComponent("Hi, Pixel! Saya nak tanya.")}`;
+ const lg=$("logo"); if(lg){lg.style.backgroundImage=S.logo?`url("${S.logo}")`:"";lg.textContent=S.logo?"":S.name.trim()[0];}
+ cats();grid();bar();$("clr").onclick=()=>{cat="All";sub="";qry="";cats();grid()};$("seeall").onclick=()=>{showAll=!showAll;cats()}; if($("aboutb")) $("aboutb").onclick=about}
+const CC={All:["#0b7bef","linear-gradient(135deg,#0b7bef,#14bff6)"],"Laman Utama":["#0b7bef","linear-gradient(135deg,#0b7bef,#14bff6)"],"Penjelasan Terperinci":["#1a9e17","linear-gradient(135deg,#1cb419,#6fd36a)"]};
+const CATS=["All","Laman Utama","Penjelasan Terperinci"];
+const CI={"All":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "Laman Utama": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "Penjelasan Terperinci":"<path d=\"M14 15.5H4.5A1.5 1.5 0 0 1 3 14V5.5A1.5 1.5 0 0 1 4.5 4h13A1.5 1.5 0 0 1 19 5.5V10\"/><path d=\"M8 20h5M10.5 15.5V20\"/><path d=\"M14.8 20.2l.8-2.8 5.2-5.2 2 2-5.2 5.2z\"/>"};
+function cats(){const el=$("cats");
+ if(!el.children.length){el.innerHTML=CATS.map(c=>`<button class="cat" data-c="${c}" style="--c:${CC[c][0]};--g:${CC[c][1]}"><div class="ci"><svg viewBox="0 0 24 24">${CI[c]}</svg></div><span>${c}</span></button>`).join("");
+  el.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{cat=b.dataset.c;sub="";cats();grid()})}
+ el.classList.toggle("all",showAll);$("seeall").textContent=showAll?"Show less":"See All";
+ el.querySelectorAll(".cat").forEach(b=>b.classList.toggle("on",b.dataset.c==cat));
+ const a=el.querySelector(".cat.on");if(a&&!showAll)el.scrollTo({left:a.offsetLeft-(el.clientWidth-a.offsetWidth)/2,behavior:"smooth"});
+ subs()}
+const SUBS={"Laman Utama":["Games"]};
+function subs(){const el=$("subs");el.style.setProperty("--g",CC[cat][1]);const l=cat=="All"?[].concat(...Object.values(SUBS)):(SUBS[cat]||[]);el.hidden=!l.length;
+ el.innerHTML=["All",...l].map(s=>`<button class="sp ${(s=="All"?!sub:s==sub)?"on":""}" data-s="${s}">${s}</button>`).join("");
+ el.querySelectorAll(".sp").forEach(b=>b.onclick=()=>{sub=b.dataset.s=="All"||sub==b.dataset.s?"":b.dataset.s;subs();grid()})}
+function about(){$("sd").innerHTML=`<button class="close" id="sx">×</button><div style="text-align:center"><div class="logo" style="background-image:url('${S.logo||""}')"></div><h2 style="margin:0">${S.name}</h2><p style="color:var(--mut)">${S.tag}</p></div><p>${S.about||"Welcome to "+S.name+"! We make digital learning materials for children, delivered as softcopy after payment is confirmed on WhatsApp."}</p>`;
+ $("sx").onclick=()=>$("ovs").classList.remove("open");$("ovs").classList.add("open")}
+let built=false;
+function grid(){const g=$("grid");
+ if(!built){built=true;g.innerHTML=S.products.map(p=>`
+ <div class="card" data-id="${p.id}" data-cat="${p.cat}" data-sub="${p.sub||""}" data-t="${(p.name+" "+p.short).toLowerCase().replace(/"/g,"")}"><div class="cover" style="background:${p.imgs?.length?`center/cover url('${p.imgs[0]}')`:p.imgs?"#fff":grad(p)}" data-o="${p.id}">${p.imgs?.length?`<img src="${p.imgs[0]}" alt="${p.name}">`:p.imgs?"":p.emoji}${p.was?`<span class="save">SAVE RM${p.was-p.price}</span>`:""}</div>
+ <div class="b"><h3 data-o="${p.id}">${p.name}</h3><div class="s">${p.short}</div>
+ <div class="row"><span class="price">${p.was?`<s class="was">${rm(p.was)}</s>`:""}<span style="${p.was?"font-size:19px":""}">${rm(p.price)}</span>${p.tag?`<span class="save eb" style="position:static;align-self:flex-start;margin-top:4px">${p.tag}</span>`:""}</span></div>
+ <div class="btns"><button class="ghost" data-a="${p.id}">Add to Cart</button><button class="pri" data-b="${p.id}">Buy Now</button></div>
+<section class="detail-box"><h2>Product Properties</h2><p class="long">${p.long}</p></section>
+<section class="detail-box"><h2>Comments</h2><form id="comment-form"><label for="comment-text">Write anonymously</label><textarea id="comment-text" maxlength="1000" placeholder="Write your comment here..." required></textarea><button class="pri" type="submit" disabled>Post comment</button><p class="comment-note">No name or login required. Comments are public and visible to all visitors. Please do not share personal information.</p><div id="comment-status" role="status"></div></form><div id="comment-list"></div></section></div></div>`).join("")+`<div class="empty" id="emp" hidden></div>`;
+  g.querySelectorAll('.cover').forEach(cover=>{
+   const p=S.products.find(x=>x.id===cover.dataset.o);if(!p.imgs)return;
+   let i=0;const img=cover.querySelector('img');cover.classList.add('product-gallery');cover.style.background='var(--bg)';
+   const controls=document.createElement('div');controls.className='gallery-controls';
+   controls.innerHTML='<button type="button" aria-label="Previous image">‹</button><span aria-live="polite"></span><button type="button" aria-label="Next image">›</button>';
+   cover.after(controls);const [prev,next]=controls.querySelectorAll('button');const count=controls.querySelector('span');
+   if(!p.imgs.length){if(img)img.remove();prev.disabled=true;next.disabled=true;count.textContent="0 / 0";return;}
+    function show(){img.src=p.imgs[i];img.alt=p.name+' preview '+(i+1);count.textContent=(i+1)+' / '+p.imgs.length;}
+   prev.onclick=()=>{i=(i+p.imgs.length-1)%p.imgs.length;show()};next.onclick=()=>{i=(i+1)%p.imgs.length;show()};
+   let start=null;cover.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});cover.addEventListener('touchend',e=>{if(start===null)return;const dx=e.changedTouches[0].clientX-start;start=null;if(Math.abs(dx)>45){i=(i+(dx<0?1:p.imgs.length-1))%p.imgs.length;show();}});show();
+  });
+  initComments();
+   g.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>openP(e.dataset.o));
+  g.querySelectorAll("[data-a]").forEach(e=>e.onclick=()=>add(e.dataset.a,e));
+  g.querySelectorAll("[data-b]").forEach(e=>e.onclick=()=>{if(!cart[e.dataset.b])add(e.dataset.b);$("open-cart").click()})}
+ $("ptitle").textContent=cat=="All"?"Item":cat;$("clr").hidden=cat=="All"&&!qry;
+ const detailed=cat==="Penjelasan Terperinci"; $("detailed-description").hidden=!detailed;g.hidden=detailed;g.style.display=detailed?"none":"";
+ let n=0;g.querySelectorAll(".card").forEach(c=>{const ok=(cat=="All"||c.dataset.cat==cat)&&(!sub||c.dataset.sub==sub)&&(!qry||c.dataset.t.includes(qry));c.hidden=!ok;if(ok)n++});
+ const e=$("emp");e.hidden=n>0;e.textContent="No products found"+(cat!="All"?" in "+cat:"")+".";
+ g.classList.remove("fx");void g.offsetWidth;g.classList.add("fx")}
+function add(id,btn){cart[id]=(cart[id]||0)+1;bar();if(btn){const t=btn.textContent;btn.textContent="Added ✓";setTimeout(()=>btn.textContent=t,900)}}
+function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ $("cn").textContent=n+(n==1?" item":" items");$("ct").textContent=rm(total())}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+S.products.find(p=>p.id==id).price*q,0)}
+function openP(id){cur=S.products.find(p=>p.id==id);slide=0;drawP();$("ovp").classList.add("open")}
+function drawP(){const p=cur,n=p.imgs?Math.max(1,p.imgs.length):3,labels=["Cover","Preview page","What’s inside"];
+ $("pd").innerHTML=`<div class="gal${n<2?" one":""}"><div class="slide" style="background:${p.imgs?.length?`center/contain no-repeat url('${p.imgs[slide]}')`:p.imgs?"#fff":grad(p)};${p.imgs?"":`filter:hue-rotate(${slide*25}deg)`}"><div>${p.imgs?"":p.emoji+`<small>${labels[slide]} (your image here)</small>`}</div></div>
+ <button class="nav l" id="pl">‹</button><button class="nav r" id="pr">›</button></div>
+ <div class="dots" ${n<2?"hidden":""}>${[...Array(n).keys()].map(i=>i==slide?"●":"○").join(" ")}</div>
+ <div class="in"><button class="close" id="px">×</button><h2 style="margin:0 0 2px">${p.name}</h2>
+ <div class="price" style="font-size:24px;margin-bottom:10px">${p.was?`<s class="was" style="font-size:14px">${rm(p.was)}</s>`:""}<div>${rm(p.price)}${p.tag?` <span class="save eb" style="position:static;display:inline-block;vertical-align:middle;margin-left:6px">${p.tag}</span>`:""}${p.was?` <span class="save" style="position:static;display:inline-block;vertical-align:middle;margin-left:6px">SAVE RM${p.was-p.price}</span>`:""}</div></div>
+ <p class="long">${p.long}</p>${(p.descImgs||[]).map(u=>`<img class="di" src="${u}" alt="">`).join("")}
+ <div class="row"><button class="ghost" id="pa" style="flex:1">Add to cart</button><button class="pri" id="pb" style="flex:1">Buy now</button></div></div>`;
+ let x0=null;const g=document.querySelector(".gal");g.ontouchstart=e=>{x0=e.touches[0].clientX};g.ontouchend=e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40){slide=(slide+(d<0?1:n-1))%n;drawP()}};
+ $("pl").onclick=()=>{slide=(slide+n-1)%n;drawP()};$("pr").onclick=()=>{slide=(slide+1)%n;drawP()};
+ $("px").onclick=()=>$("ovp").classList.remove("open");
+ $("pa").onclick=e=>add(p.id,e.target);$("pb").onclick=()=>{if(!cart[p.id])add(p.id);$("ovp").classList.remove("open");$("open-cart").click()}}
+function qrSvg(){let s=7,r=()=>(s=(s*9301+49297)%233280)/233280,c="";
+ for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!f&&r()>.52)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ const fd=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+ return `<svg viewBox="-1 -1 27 27" fill="#111">${c}${fd(0,0)}${fd(18,0)}${fd(0,18)}</svg>`}
+let nm="",lastMsg="";
+function drawC(){const ids=Object.keys(cart).filter(i=>cart[i]>0);
+ const lines=ids.map(id=>{const p=S.products.find(x=>x.id==id);return `<div class="line"><div><strong>${p.name}</strong><div style="color:var(--mut);font-size:13px">${rm(p.price)}</div></div>
+ <div class="qty"><button data-m="${id}">−</button><span>${cart[id]}</span><button data-p="${id}">+</button></div></div>`}).join("");
+ const ref="#"+(Date.now()%100000);
+ $("cd").innerHTML=`<button class="close" id="cx">×</button><h2 style="margin:0 0 6px">Your cart</h2>`+
+ (ids.length?`${lines}<div class="tot"><span>Total</span><span>${rm(total())}</span></div>
+<h2 style="margin:6px 0">Checkout</h2>
+ <div class="qr" style="flex-direction:column;text-align:center">${S.qr?`<img src="${S.qr}" alt="Payment QR" style="width:min(270px,72vw);border-radius:12px">`:`<div aria-label="Empty payment QR frame" style="width:min(270px,72vw);aspect-ratio:1;background:#fff;border:1px dashed var(--line);border-radius:12px"></div>`}<p><strong>1. Scan &amp; pay ${rm(total())}</strong><br>Account: ${S.account}${S.bank?`<br>Bank: ${S.bank}`:""}${S.qr?"":"<br>Payment QR not available yet. Contact us on WhatsApp before paying."}</p></div>
+ <label style="font-size:14px">2. Your name</label><input id="nm" placeholder="e.g. Aisyah" value="${nm}">
+ <a class="wa off" id="wa" target="_blank" rel="noopener">Send Payment Receipt on WhatsApp</a>
+ <button class="ghost" id="cp" style="width:100%;margin-top:8px">Copy order message</button>
+ <p style="font-size:12px;color:var(--mut);text-align:center;margin:8px 0 0">Attach your payment receipt in the chat. Files are sent after confirmation.</p>`
+ :`<div class="empty">Your cart is empty.</div>`);
+ $("cx").onclick=()=>$("ovc").classList.remove("open");
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cart[b.dataset.m]--;bar();drawC()});
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{cart[b.dataset.p]++;bar();drawC()});
+ if(ids.length){const upd=()=>{nm=$("nm").value.trim();const w=$("wa");
+  const msg=`Hi, Pixel! Nama saya ${nm}. Saya dah buat pembayaran untuk bahan ${ids.map(i=>{const p=S.products.find(x=>x.id==i);return p.name+(cart[i]>1?` ×${cart[i]}`:"")}).join(", ")} dengan harga ${rm(total())} ya. Disini saya sertakan resitnya.`;
+  lastMsg=msg;w.href=`https://api.whatsapp.com/send?phone=${S.wa}&text=${encodeURIComponent(msg)}`;w.classList.toggle("off",!nm)};
+  $("nm").oninput=upd;upd();$("cp").onclick=()=>{const ta=document.createElement("textarea");ta.value=lastMsg;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("cp").textContent="Copied ✓ Paste it in WhatsApp chat"}catch(e){$("cp").textContent="Copy failed"}ta.remove()}}}
+$("open-cart").onclick=()=>{drawC();$("ovc").classList.add("open")};
+[$("ovp"),$("ovc"),$("ovs")].forEach(o=>o.onclick=e=>{if(e.target==o)o.classList.remove("open")});
+let liveFirebase, stopComments, commentGeneration=0, lastPost=0;
+function connectComments(){
+ if(!liveFirebase) liveFirebase=(async()=>{
+  const base="https://www.gstatic.com/firebasejs/10.14.1/";
+  const [app,auth,db]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+  const instance=app.initializeApp({apiKey:"AIzaSyBcugZI_AJb1_R5qX2K0URGz95cSrAxAdE",authDomain:"hanakids-edf9f.firebaseapp.com",projectId:"hanakids-edf9f",appId:"1:427774523791:web:075eb3274c869682fcb3fa"});
+  const authentication=auth.getAuth(instance);
+  await authentication.authStateReady();
+  if(!authentication.currentUser) await auth.signInAnonymously(authentication);
+  return {db,store:db.getFirestore(instance),authentication};
+ })().catch(e=>{liveFirebase=null;throw e});
+ return liveFirebase;
+}
+async function initComments(){
+ const generation=++commentGeneration;if(stopComments){stopComments();stopComments=null;}
+ const form=$("comment-form"),field=$("comment-text"),status=$("comment-status"),list=$("comment-list");
+ if(!form)return;
+ const button=form.querySelector('button[type="submit"]');
+ button.disabled=true;status.textContent="Connecting to live comments…";
+ try{
+  const {db,store,authentication}=await connectComments();if(generation!==commentGeneration)return;
+  const collection=db.collection(store,"comments");
+  stopComments=db.onSnapshot(db.query(collection,db.orderBy("createdAt","desc"),db.limit(50)),snapshot=>{
+   list.replaceChildren();
+   if(snapshot.empty){const p=document.createElement("p");p.className="comment-note";p.textContent="No comments yet. Be the first to comment.";list.append(p);}
+   snapshot.forEach(doc=>{const c=doc.data();const entry=document.createElement("article");entry.className="comment-entry";const name=document.createElement("strong");name.textContent="Anonymous";const date=document.createElement("small");date.textContent=c.createdAt?" · "+c.createdAt.toDate().toLocaleString():" · Sending…";const body=document.createElement("p");body.textContent=c.text;entry.append(name,date,body);list.append(entry);});
+   if(!snapshot.metadata.fromCache && !snapshot.metadata.hasPendingWrites){button.disabled=false;if(status.textContent==="Connecting to live comments…")status.textContent="Live comments connected.";}
+  },error=>{button.disabled=true;status.textContent="Unable to load comments: "+error.code;});
+  form.addEventListener("submit",async e=>{e.preventDefault();const text=field.value.trim();if(!text||text.length>1000||button.disabled)return;if(Date.now()-lastPost<15000){status.textContent="Please wait 15 seconds between comments.";return;}button.disabled=true;status.textContent="Posting…";try{await db.addDoc(collection,{text,createdAt:db.serverTimestamp(),uid:authentication.currentUser.uid});lastPost=Date.now();field.value="";status.textContent="Comment posted.";}catch(error){status.textContent="Could not post: "+error.code;}finally{button.disabled=false;}});
+ }catch(error){if(generation===commentGeneration)status.textContent="Could not connect: "+(error.code||"Check internet or Firebase setup")+". Refresh to retry.";}
+}
+
+load("s");
+</script>
+</body></html>
